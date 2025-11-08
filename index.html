@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Pro - Aulas de Inglês Personalizadas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+
+        :root {
+            --primary-dark: #0f172a;
+            --secondary-dark: #1e293b;
+            --accent-color: #facc15;
+            --text-light: #f8f9fa;
+            --text-muted: #94a3b8;
+            --max-width: 1200px;
+            --padding-section: 80px 20px;
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--primary-dark);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: var(--padding-section);
+            background-color: var(--primary-dark);
+        }
+        .bg-light {
+             background-color: var(--secondary-dark);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .section-heading p {
+            color: var(--text-muted);
+        }
+
+
+        header {
+            background-color: var(--primary-dark);
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: 600;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: var(--border-radius);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+            background-color: var(--accent-color);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-dark);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 6px 15px rgba(250, 202, 21, 0.4);
+            margin-top: 30px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background-color: #ffe45c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(250, 202, 21, 0.6);
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1e3a8a 100%);
+            text-align: left;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .about-flex {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .about-image img {
+            max-width: 350px;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 4px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .about-text {
+            flex-grow: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .services {
+             background-color: var(--secondary-dark);
+        }
+        
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .service-card {
+            background-color: var(--primary-dark);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+        }
+
+        .service-card i {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+        
+        .service-card p {
+            color: var(--text-muted);
+        }
+
+
+        .benefits-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .benefit-item {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            background-color: var(--secondary-dark);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            max-width: 300px;
+            transition: background-color 0.3s;
+        }
+        
+        .benefit-item:hover {
+            background-color: #2b384c;
+        }
+
+        .benefit-item i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .benefit-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+        
+        .benefit-item p {
+            color: var(--text-muted);
+        }
+
+        .testimonials {
+            background-color: var(--primary-dark);
+        }
+
+        .testimonial-flex {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            background-color: var(--secondary-dark);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 380px;
+            border-left: 5px solid var(--accent-color);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: "\f10d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--accent-color);
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            opacity: 0.2;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            padding-top: 10px;
+            color: var(--text-light);
+        }
+
+        .testimonial-card cite {
+            display: block;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .contact {
+            background-color: var(--secondary-dark);
+        }
+
+        .contact-box {
+            display: flex;
+            background-color: var(--primary-dark);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .contact-info {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--primary-dark);
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+        }
+        
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .contact-form-container {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--secondary-dark);
+        }
+
+        .contact-form-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .contact-form-container input[type="text"],
+        .contact-form-container input[type="email"],
+        .contact-form-container textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            font-family: inherit;
+            background-color: #334155;
+            color: var(--text-light);
+        }
+        
+        .contact-form-container input::placeholder,
+        .contact-form-container textarea::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .contact-form-container textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+
+        footer {
+            background-color: #0c121e;
+            color: var(--text-muted);
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            margin: 0 15px;
+            font-size: 1.8rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-link {
+            color: var(--accent-color); 
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-link:hover {
+            color: var(--text-light);
+        }
+
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none; 
+            }
+            .navbar {
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .about-flex {
+                flex-direction: column; 
+                text-align: center;
+            }
+            .about-image {
+                order: -1; 
+                margin-bottom: 30px;
+            }
+            .about-image img {
+                max-width: 250px;
+            }
+            
+            .services-grid, .benefits-grid {
+                 gap: 20px; 
+            }
+            
+            .contact-box {
+                flex-direction: column; 
+            }
+            .contact-info, .contact-form-container {
+                padding: 30px; 
+            }
+            
+            .footer-flex {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+             .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .section-heading h2 {
+                font-size: 2.2rem;
+            }
+            .hero {
+                min-height: 60vh;
+            }
+            .cta-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">English Pro</a>
+                <ul class="nav-links">
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#benefits">Vantagens</a></li>
+                    <li><a href="#testimonials">Depoimentos</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Fluência Ativa e Sem Bloqueios. Seu Inglês Profissional Começa Aqui.</h1>
+            <p>Metodologia customizada para quem busca resultados rápidos e comunicação eficaz no mundo real.</p>
+            <a href="#contact" class="cta-button">Fale com o Prof. Alex</a>
+        </div>
+    </section>
+
+    <section class="about bg-light" id="about">
+        <div class="container">
+            <div class="section-heading">
+                <h2>O Mentor por Trás dos Resultados</h2>
+            </div>
+            <div class="about-flex">
+                <div class="about-text">
+                    <h3>Prof. Alex Mota, Especialista em Comunicação Corporativa</h3>
+                    <p>Com mais de uma década dedicada ao ensino, o Prof. Alex não ensina apenas gramática, mas sim **estratégias de comunicação**.</p>
+                    <p>Ele desenvolveu um programa comprovado que transforma o conhecimento teórico em performance real em reuniões, apresentações e viagens internacionais. Esqueça as aulas genéricas e abrace o aprendizado direcionado ao seu sucesso.</p>
+                    <p>Sua pós-graduação em **Neurociência da Linguagem** garante que o método utilizado otimiza a absorção e o uso prático do idioma.</p>
+                    <a href="#benefits" class="cta-button" style="margin-top: 20px; padding: 10px 20px; font-size: 1rem;">Conheça a Metodologia</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://placehold.co/350x350/facc15/0f172a?text=Prof.+Alex" alt="Professor Alex, English Pro">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Seu Objetivo, Nosso Plano</h2>
+                <p>Nossas opções são desenhadas para atender desde o básico até o avançado executivo.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Aulas Executivas (Business)</h3>
+                    <p>Simulação de negociações, redação de e-mails formais e preparo para entrevistas em inglês.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Imersão em Conversação</h3>
+                    <p>Sessões intensivas focadas exclusivamente em fluidez verbal, pronúncia e vocabulário nativo.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-route"></i>
+                    <h3>Inglês para Intercâmbio</h3>
+                    <p>Preparação cultural e linguística para viver ou estudar no exterior, com foco em situações do dia a dia.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Revisão e Provas (TOEFL/IELTS)</h3>
+                    <p>Treinamento específico para exames de proficiência, maximizando sua pontuação na leitura e escrita.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits bg-light" id="benefits">
+        <div class="container">
+            <div class="section-heading">
+                <h2>As Vantagens da Metodologia Personalizada</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Foco na Performance</h4>
+                    <p>Aulas voltadas para o que você realmente precisa usar: menos teoria, mais prática de alta performance.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Total Flexibilidade</h4>
+                    <p>Crie sua própria agenda. As aulas se encaixam na sua rotina, e não o contrário.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>Memória Otimizada</h4>
+                    <p>Uso de técnicas de aprendizado acelerado e PNL para fixação imediata do conteúdo.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-certificate"></i>
+                    <h4>Certificação de Nível</h4>
+                    <p>Receba um certificado English Pro após a conclusão do módulo, reconhecendo sua nova fluência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Resultados que Falam por Si</h2>
+            </div>
+            <div class="testimonial-flex">
+                <div class="testimonial-card">
+                    <p>“Em 6 meses, saí do inglês intermediário travado para a fluência em reuniões. O foco dele em vocabulário de negócios foi um diferencial absurdo.”</p>
+                    <cite>- Jonas K., Gerente de Projetos</cite>
+                </div>
+                <div class="testimonial-card">
+                    <p>“As aulas de conversação parecem mais um bate-papo com um amigo. A confiança que eu ganhei para falar com clientes internacionais é incalculável.”</p>
+                    <cite>- Sofia N., Consultora Financeira</cite>
+                </div>
+                <div class="testimonial-card">
+                    <p>“Eu tinha pavor de exames de proficiência. Graças ao método dele, consegui a nota que precisava no TOEFL para o meu mestrado. Recomendo!”</p>
+                    <cite>- Daniel R., Pós-graduando</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact bg-light" id="contact">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Seu Próximo Passo para a Fluência</h2>
+            </div>
+            <div class="contact-box">
+                <div class="contact-info">
+                    <h3>Inicie a Conversa.</h3>
+                    <p>Preencha o formulário para agendar um diagnóstico gratuito e descobrir como podemos traçar o caminho mais rápido para sua fluência.</p>
+                    <p style="margin-top: 30px;">
+                        <i class="fas fa-phone-alt"></i> **Telefone:** (11) 98765-4321<br>
+                        <i class="fas fa-envelope"></i> **E-mail:** contato@englishpro.com.br
+                    </p>
+                </div>
+                <div class="contact-form-container">
+                    <form action="#" method="POST" onsubmit="alert('Obrigado pelo seu contato! Em breve entraremos em contato para o seu diagnóstico gratuito. (Alerta simulado)'); return false;">
+                        <input type="text" name="name" placeholder="Nome Completo" required>
+                        <input type="email" name="email" placeholder="Email Principal" required>
+                        <input type="text" name="phone" placeholder="WhatsApp para Contato" required>
+                        <textarea name="message" placeholder="Seu objetivo principal (Ex: 'Inglês para viagens' ou 'Business English')" required></textarea>
+                        <button type="submit" class="cta-button">Enviar Pedido de Diagnóstico</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-flex">
+            <p>&copy; 2025 English Pro. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p><a href="#" class="footer-link">Política de Privacidade</a> | Desenvolvido com <i class="fas fa-heart" style="color: red;"></i></p>
+        </div>
+    </footer>
+
+</body>
+</html>
